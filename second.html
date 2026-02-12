@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>عيد ميلاد سعيد</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="hearts"></div>
+
+  <div class="container">
+    <p class="message">
+      اليوم زاد عمرك سنة<br><br>
+
+      محتار ويش أهديلك أنا<br>
+      تبي عمري تبي روحي<br>
+      أنت بس تدلل وأطلب<br><br>
+
+      كل سنة والدنيا بين إيديك<br>
+      والضحكة ما تفارق عينيك<br><br>
+
+      يوم ميلاد سعيد علينا وعليك<br><br>
+
+      <strong>( كل سنه وانت بالف صحة وسلامة )</strong>
+    </p>
+    <button id="playMusic">اضغط لتشغيل الأغنية 🎵</button>
+  </div>
+
+  <iframe id="ytmusic"
+          src="https://www.youtube.com/embed/6uFYIC3B1EE?enablejsapi=1"
+          allow="autoplay"
+          style="display:none;">
+  </iframe>
+
+  <script>
+    const btn = document.getElementById('playMusic');
+    const iframe = document.getElementById('ytmusic');
+
+    btn.addEventListener('click', () => {
+      iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+      btn.style.display = 'none';
+    });
+  </script>
+
+</body>
+</html>
